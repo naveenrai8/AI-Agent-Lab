@@ -6,3 +6,5 @@ langchain_openai
 logfire
 logfire[httpx]
 numpy
+langchain-core
+pydantic

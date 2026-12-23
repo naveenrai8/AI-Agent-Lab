@@ -14,26 +14,21 @@ def init_azure_openai_model() -> BaseChatModel:
     global logfire
     logfire.instrument_openai()
 
-    from langchain_openai import AzureChatOpenAI
+    from langchain_openai import ChatOpenAI
 
-    print(os.getenv("GROQ_API_KEY"))
-    model = AzureChatOpenAI(
-        azure_deployment=os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT"),
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),
-        azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
-        api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
+    openai_model = ChatOpenAI(
+        model_name="gpt-5.4-nano",
+        base_url=os.getenv("AZURE_OPENAI_ENDPOINT"),
+        api_key=os.getenv("AZURE_OPENAI_API_KEY")
     )
-    return model
-
+    return openai_model
 
 def inference_azure_openai(model: BaseChatModel, query: str):
-
-    response = model.invoke(query)
-    return response
+    return model.invoke(query)
 
 
 if __name__ == "__main__":
     with logfire.span("AzureOpenAI"):
         model = init_azure_openai_model()
         response = inference_azure_openai(model=model, query="Where is India?")
-        print(response.pretty_print())
+        response.pretty_print()

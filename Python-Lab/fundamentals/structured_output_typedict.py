@@ -1,7 +1,13 @@
+import os
+
+from langchain_core.language_models import BaseChatModel
+
 from common.logger_wrapper import configure_logfire
 from langchain.agents import create_agent
 from typing_extensions import TypedDict, Annotated
 from langchain_core.messages import HumanMessage
+
+from fundamentals.Model_InitChatModel_api import get_chat_model
 
 logfire = configure_logfire()
 logfire.instrument_httpx()
@@ -26,9 +32,9 @@ class UserInfo(TypedDict):
     email: Annotated[str, ..., "Email id of the person"]
 
 
-def structured_output_typedict(query: str):
+def structured_output_typedict(chat_model: BaseChatModel, query: str):
     agent = create_agent(
-        model="groq:qwen/qwen3.8-27b",
+        model=chat_model,
         system_prompt="You are helpful assistance. Extract the User information from the user query",
         response_format=UserInfo,
     )
@@ -38,17 +44,26 @@ def structured_output_typedict(query: str):
 
 
 if __name__ == "__main__":
+    model = get_chat_model(
+        model="gpt-5.4-nano",  # Azure deployment name
+        model_provider="openai",  # not "azure_openai"
+        base_url=os.environ["AZURE_OPENAI_ENDPOINT"],  # .../openai/v1
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
+    )
     with logfire.span("Structured output using Pydantic"):
         structured_output_typedict(
+            model,
             "Ram is sending email from his email id which is ram@abc.com"
         )
 
     with logfire.span("Structured output using Pydantic"):
         structured_output_typedict(
+            model,
             "Ram Kumar is sending email from his email id which is ram_kumar@abc.com"
         )
 
     with logfire.span("Structured output using Pydantic"):
         structured_output_typedict(
+            model,
             "Ram Kumar Sharma is sending email from his email id which is ram_kumar_sharma@abc.com"
         )

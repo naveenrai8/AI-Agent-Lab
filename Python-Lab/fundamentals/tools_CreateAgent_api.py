@@ -1,7 +1,12 @@
+import os
+
 from langchain.agents import create_agent
+from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import tool
 from common.logger_wrapper import configure_logfire
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
+
+from fundamentals.Model_InitChatModel_api import get_chat_model
 
 logfire = configure_logfire()
 
@@ -12,7 +17,7 @@ def get_weather(city: str) -> str:
     get_weather Fetch the weather of give city
 
     Args:
-        get_weather (str): Name of the city
+        city (str): Name of the city
 
     Returns:
         undefined: Returns the Weather
@@ -20,10 +25,10 @@ def get_weather(city: str) -> str:
     Raises:
         ValueError: None
     """
-    return f"Its hot and humit in {city}"
+    return f"Its hot and humid in {city}"
 
 
-def call_tools(model_name: str, query: HumanMessage):
+def call_tools(model_name: BaseChatModel, query: HumanMessage):
     model = create_agent(
         model=model_name,
         tools=[get_weather],
@@ -38,6 +43,12 @@ def call_tools(model_name: str, query: HumanMessage):
 
 if __name__ == "__main__":
     with logfire.span("tools_Init_Chat_Model"):
+        model = get_chat_model(
+            model="gpt-5.4-nano",  # Azure deployment name
+            model_provider="openai",  # not "azure_openai"
+            base_url=os.environ["AZURE_OPENAI_ENDPOINT"],  # .../openai/v1
+            api_key=os.environ["AZURE_OPENAI_API_KEY"],
+        )
         call_tools(
-            "groq:qwen/qwen3.6-27b", HumanMessage(content="Whats weather in Bengaluru")
+            model, HumanMessage(content="Whats weather in Bengaluru")
         )

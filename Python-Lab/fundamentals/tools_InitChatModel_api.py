@@ -12,7 +12,7 @@ def get_weather(city: str) -> str:
     get_weather Fetch the weather of give city
 
     Args:
-        get_weather (str): Name of the city
+        city (str): Name of the city
 
     Returns:
         undefined: Returns the Weather
@@ -20,7 +20,7 @@ def get_weather(city: str) -> str:
     Raises:
         ValueError: None
     """
-    return f"Its hot and humit in {city}"
+    return f"Its hot and humid in {city}"
 
 
 def call_tools(model_name: str, query: str):
