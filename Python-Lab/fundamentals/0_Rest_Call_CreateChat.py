@@ -5,8 +5,8 @@ from common.logger_wrapper import configure_logfire
 
 logfire = configure_logfire()
 
-def chat(auth_token: str):
-    url = "https://naveen-22nd-dec-2026-si-resource.services.ai.azure.com/openai/v1/chat/completions"
+def chat(token: str, chat_endpoint: str):
+    url = f"{chat_endpoint}/chat/completions"
     payload = {
         "messages": [
             {
@@ -27,7 +27,7 @@ def chat(auth_token: str):
         "reasoning_effort": "medium"
     }
     headers = {
-        "Authorization": f"Bearer {auth_token}"
+        "Authorization": f"Bearer {token}"
     }
 
     try:
@@ -40,4 +40,5 @@ def chat(auth_token: str):
 
 if __name__ == "__main__":
     auth_token = str(os.environ.get("AZURE_OPENAI_API_KEY"))
-    chat(auth_token)
+    endpoint = str(os.environ.get("AZURE_OPENAI_ENDPOINT"))
+    chat(auth_token, endpoint)
