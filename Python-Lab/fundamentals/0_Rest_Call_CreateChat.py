@@ -1,9 +1,11 @@
 import os
+
 import requests
 
 from common.logger_wrapper import configure_logfire
 
 logfire = configure_logfire()
+
 
 def chat(messages: list[dict[str, str]], token: str, chat_endpoint: str):
     url = f"{chat_endpoint}/chat/completions"
@@ -13,7 +15,6 @@ def chat(messages: list[dict[str, str]], token: str, chat_endpoint: str):
         "max_completion_tokens": 274,
         "reasoning_effort": "medium"
     }
-    print(payload)
     headers = {
         "Authorization": f"Bearer {token}"
     }
@@ -26,13 +27,17 @@ def chat(messages: list[dict[str, str]], token: str, chat_endpoint: str):
     except requests.exceptions.RequestException as e:
         print(f"Error occurred: {e}")
 
+
 if __name__ == "__main__":
     message = [
-            {
-                "role": "user",
-                "content": "I am going to Paris, what should I see?"
-            }
-        ]
+        {"role": "system",
+         "content": "You are helpful travel assistant."
+         },
+        {
+            "role": "user",
+            "content": "I am going to Paris, what should I see? Share in 2 lines"
+        }
+    ]
     auth_token = str(os.environ.get("AZURE_OPENAI_API_KEY"))
     endpoint = str(os.environ.get("AZURE_OPENAI_ENDPOINT"))
     chat(message, auth_token, endpoint)
