@@ -5,18 +5,17 @@ import os
 logfire = configure_logfire()
 
 
-def get_chat_model(model: str, model_provider: str, **kwargs):
-    return init_chat_model(model=model, model_provider=model_provider, **kwargs)
+def get_chat_model(input_model: str, model_provider: str, **kwargs):
+    return init_chat_model(model=input_model, model_provider=model_provider, **kwargs)
 
-def inference(model: BaseChatModel):
-    response = model.invoke("What is AI")
+def inference(input_model: BaseChatModel):
+    response = input_model.invoke("What is AI")
     print(response.content)
 
 
 if __name__ == "__main__":
-    # get_chat_model(model="qwen/qwen3.6-27b", model_provider="groq")
     model = get_chat_model(
-        model="gpt-5.4-nano",  # Azure deployment name
+        input_model=str(os.getenv("AZURE_MODEL_NAME")),  # Azure deployment name
         model_provider="openai",  # not "azure_openai"
         base_url=os.environ["AZURE_OPENAI_ENDPOINT"],  # .../openai/v1
         api_key=os.environ["AZURE_OPENAI_API_KEY"],

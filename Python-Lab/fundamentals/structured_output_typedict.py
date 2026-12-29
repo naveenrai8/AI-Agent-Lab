@@ -45,7 +45,7 @@ def structured_output_typedict(chat_model: BaseChatModel, query: str):
 
 if __name__ == "__main__":
     model = get_chat_model(
-        model="gpt-5.4-nano",  # Azure deployment name
+        input_model=str(os.getenv("AZURE_MODEL_NAME")),
         model_provider="openai",  # not "azure_openai"
         base_url=os.environ["AZURE_OPENAI_ENDPOINT"],  # .../openai/v1
         api_key=os.environ["AZURE_OPENAI_API_KEY"],

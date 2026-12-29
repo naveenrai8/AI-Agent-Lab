@@ -8,3 +8,5 @@ logfire[httpx]
 numpy
 langchain-core
 pydantic
+openai
+requests

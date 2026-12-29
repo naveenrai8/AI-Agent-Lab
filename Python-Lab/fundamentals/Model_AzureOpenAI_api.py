@@ -1,11 +1,8 @@
-from dotenv import load_dotenv
-from common.load_env import load_env_variables
-from common.logger_wrapper import configure_logfire
+import os
 
 from langchain_core.language_models import BaseChatModel
 
-
-import os
+from common.logger_wrapper import configure_logfire
 
 logfire = configure_logfire()
 
@@ -15,13 +12,13 @@ def init_azure_openai_model() -> BaseChatModel:
     logfire.instrument_openai()
 
     from langchain_openai import ChatOpenAI
-
     openai_model = ChatOpenAI(
-        model_name="gpt-5.4-nano",
+        model=os.getenv("AZURE_MODEL_NAME"),
         base_url=os.getenv("AZURE_OPENAI_ENDPOINT"),
         api_key=os.getenv("AZURE_OPENAI_API_KEY")
     )
     return openai_model
+
 
 def inference_azure_openai(model: BaseChatModel, query: str):
     return model.invoke(query)
