@@ -47,25 +47,25 @@ View traces at [logfire.pydantic.dev](https://logfire.pydantic.dev/).
 ## 🔧 Tools
 
 Three ways to give a model access to tools, from most to least manual — see
-[`fundamentals/`](fundamentals):
+[`000-ModelCall-Langchain`](model_call_langchain):
 
 | Approach | File | Tool-call loop |
 |---|---|---|
-| `ChatGroq` (provider class) + `bind_tools()` | `fundamentals/tools_ChatModel_api.py` | Manual |
-| `init_chat_model()` + `bind_tools()` | `fundamentals/tools_InitChatModel_api.py` | Manual |
-| `create_agent(tools=[...])` | `fundamentals/tools_CreateAgent_api.py` | Automatic |
+| `ChatGroq` (provider class) + `bind_tools()` | `000-ModelCall-Langchain` | Manual |
+| `init_chat_model()` + `bind_tools()` | `000-ModelCall-Langchain` | Manual |
+| `create_agent(tools=[...])` | `000-ModelCall-Langchain` | Automatic |
 
 See [`TOOL_README.md`](TOOL_README.md)
 
 ## 📐 Structured Output
 
 Two ways to constrain a `create_agent` response to a schema instead of free-form text — see
-[`fundamentals/`](fundamentals):
+[`000-ModelCall-Langchain`](model_call_langchain):
 
 | Approach | File | Schema style |
 |---|---|---|
-| `pydantic.BaseModel` + `Field(description=...)` | `fundamentals/structured_output_pydantic.py` | Class with typed fields, descriptions via `Field` |
-| `typing_extensions.TypedDict` + `Annotated` | `fundamentals/structured_output_typedict.py` | Dict-shaped type, descriptions via `Annotated[type, ..., "desc"]` |
+| `pydantic.BaseModel` + `Field(description=...)` | `000-ModelCall-Langchain` | Class with typed fields, descriptions via `Field` |
+| `typing_extensions.TypedDict` + `Annotated` | `000-ModelCall-Langchain` | Dict-shaped type, descriptions via `Annotated[type, ..., "desc"]` |
 
 Both pass the schema as `response_format=UserInfo` to `create_agent(...)`; the agent's `.invoke()` result comes back matching that shape instead of a plain message string.
 

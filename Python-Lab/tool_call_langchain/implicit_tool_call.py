@@ -6,7 +6,7 @@ from langchain_core.tools import tool
 from common.logger_wrapper import configure_logfire
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 
-from fundamentals.Model_InitChatModel_api import get_chat_model
+from model_call_langchain.init_chat_model_api import get_chat_model
 
 logfire = configure_logfire()
 

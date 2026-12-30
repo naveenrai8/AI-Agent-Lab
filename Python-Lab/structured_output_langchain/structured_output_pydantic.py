@@ -4,7 +4,7 @@ from common.logger_wrapper import configure_logfire
 from langchain.agents import create_agent
 from pydantic import BaseModel, Field
 from langchain_core.messages import HumanMessage
-from Model_InitChatModel_api import get_chat_model
+from model_call_langchain.init_chat_model_api import get_chat_model
 import os
 
 logfire = configure_logfire()

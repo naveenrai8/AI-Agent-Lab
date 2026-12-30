@@ -1,13 +1,13 @@
 # 🔧 Tools
 
 Three ways to give a model access to tools, from most to least manual — see
-[`fundamentals/`](fundamentals):
+[`000-ModelCall-Langchain`](model_call_langchain):
 
 | Approach | File | Tool-call loop |
 |---|---|---|
-| `ChatGroq` (provider class) + `bind_tools()` | `fundamentals/tools_ChatModel_api.py` | Manual |
-| `init_chat_model()` + `bind_tools()` | `fundamentals/tools_InitChatModel_api.py` | Manual |
-| `create_agent(tools=[...])` | `fundamentals/tools_CreateAgent_api.py` | Automatic |
+| `ChatGroq` (provider class) + `bind_tools()` | `000-ModelCall-Langchain` | Manual |
+| `init_chat_model()` + `bind_tools()` | `000-ModelCall-Langchain` | Manual |
+| `create_agent(tools=[...])` | `000-ModelCall-Langchain` | Automatic |
 
 **`bind_tools()`** (first two rows) attaches tool schemas to the model but doesn't
 execute anything — you invoke, inspect `response.tool_calls`, run the matching tool
