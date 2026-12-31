@@ -15,7 +15,6 @@ conversation = [
 
 
 def chat(token: str, chat_endpoint: str):
-    logfire.info("Chat starting")
     logfire.info("Chat endpoint: {}".format(chat_endpoint))
     url = f"{chat_endpoint}/chat/completions"
     payload = {
@@ -32,8 +31,6 @@ def chat(token: str, chat_endpoint: str):
     try:
         response = requests.post(url, json=payload, headers=headers, timeout=10)
         response.raise_for_status()  # Raises an error for 4xx/5xx status codes
-        print(response.status_code)
-        print(response.json())
         logfire.info(
             "Chat completed successfully: {status_code} - {content}",
             status_code=response.status_code,
@@ -50,11 +47,8 @@ if __name__ == "__main__":
     auth_token = str(os.environ.get("AZURE_OPENAI_API_KEY"))
     endpoint = str(os.environ.get("AZURE_OPENAI_ENDPOINT"))
     with logfire.span("rest_call_chat_model"):
-        while True:
-            user_query = input("What do you want to do? ")
-            if user_query == "exit":
-                break
-            conversation.append({"role": "user", "content": user_query})
-            logfire.info("Conversation: {message}", message=conversation)
-            chat(auth_token, endpoint)
+        user_query = input("What do you want to do? ")
+        conversation.append({"role": "user", "content": user_query})
+        logfire.info("Conversation: {message}", message=conversation)
+        chat(auth_token, endpoint)
 
