@@ -11,13 +11,15 @@ def get_weather(city: str) -> str:
     """
     return f"Its hot and humid in {city}"
 
-def get_time(city: str) -> str:
+def get_time(city: str, country: str = "India") -> str:
+
     """
     Get the time for the given city
+    :param country: name of the country the city is in:
     :param city: name
     :return: time in str format
     """
-    return f"Its {city}"
+    return f"Its {city} in {country}"
 
 """
 Possible type of callable
@@ -26,6 +28,28 @@ Callable[[Any], Any]	Exactly one argument of any type, any return type
 Callable[[int], Any]	One integer argument, any return type
 Callable[[int, str], Any]	Two arguments: integer and string
 Callable[[], Any]	No arguments, any return type
+
+custom_tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_weather",
+            "description": "Get today's weather of the city.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {
+                        "type": "string",
+                        "description": "Name of the city",
+                    },
+                },
+                "required": ["city"],
+                "additionalProperties": False,
+            },
+            "strict": True,
+        },
+    },
+]
 """
 def generate_tool_definition(func: Callable):
     signature = inspect.signature(func)
@@ -48,6 +72,21 @@ def generate_tool_definition(func: Callable):
         print(param.annotation)
         print(param.default)
 
+class ToolParameters:
+    type: str = "object"
+    properties: dict = {}
+    required: list[str] = []
+
+class ToolFunction:
+    name: str
+    description: str
+    parameters: ToolParameters
+    strict: bool = True
+
+class ToolClass:
+    type: str = "function"
+    function: ToolFunction
+
 
 
 
@@ -55,3 +94,4 @@ if __name__ == "__main__":
     generate_tool_definition(get_weather)
     print('\n\n')
     generate_tool_definition(get_time)
+    print(get_time("paris", country="France"))
